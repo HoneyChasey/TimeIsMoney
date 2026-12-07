@@ -1,57 +1,57 @@
 # Time is Money
 
-Application Android de suivi de budget, au style simple et épuré. En anglais par défaut, disponible en français. Elle n'envoie rien elle-même sur internet (la sauvegarde automatique d'Android peut copier ses données sur votre compte Google).
+A simple, clean Android budget tracking app. English by default, also available in French. The app itself sends nothing over the internet (Android's automatic backup may copy its data to your Google account).
 
-## Captures d'écran
+## Screenshots
 
-| Accueil | Détail d'une catégorie | Historique |
+| Home | Category details | History |
 |---|---|---|
-| <img src=".forgejo/screenshots/accueil.png" width="250" alt="Solde du mois et graphique des dépenses"> | <img src=".forgejo/screenshots/categorie.png" width="250" alt="Catégorie Logement sélectionnée avec son historique"> | <img src=".forgejo/screenshots/historique.png" width="250" alt="Liste des opérations du mois"> |
+| <img src=".forgejo/screenshots/accueil.png" width="250" alt="Monthly balance and spending chart"> | <img src=".forgejo/screenshots/categorie.png" width="250" alt="Housing category selected, with its history"> | <img src=".forgejo/screenshots/historique.png" width="250" alt="List of this month's transactions"> |
 
-| À venir | Nouvelle catégorie | Mode sombre |
+| Upcoming | New category | Dark mode |
 |---|---|---|
-| <img src=".forgejo/screenshots/a-venir.png" width="250" alt="Prochaines échéances"> | <img src=".forgejo/screenshots/nouvelle-categorie.png" width="250" alt="Choix du nom, de l'emoji et de la couleur"> | <img src=".forgejo/screenshots/sombre.png" width="250" alt="Écran d'accueil en mode sombre"> |
+| <img src=".forgejo/screenshots/a-venir.png" width="250" alt="Upcoming payments"> | <img src=".forgejo/screenshots/nouvelle-categorie.png" width="250" alt="Choosing a name, an emoji and a color"> | <img src=".forgejo/screenshots/sombre.png" width="250" alt="Home screen in dark mode"> |
 
-| Réglages | Code à 4 chiffres |
+| Settings | 4-digit code |
 |---|---|
-| <img src=".forgejo/screenshots/reglages.png" width="250" alt="Langue, devise et sécurité"> | <img src=".forgejo/screenshots/code.png" width="250" alt="Clavier de l'application et cercles de saisie"> |
+| <img src=".forgejo/screenshots/reglages.png" width="250" alt="Language, currency and security"> | <img src=".forgejo/screenshots/code.png" width="250" alt="In-app keypad and entry circles"> |
 
-## Fonctionnalités
+## Features
 
-- Revenus et dépenses, avec une description facultative.
-- Solde par mois : le compteur repart à zéro à chaque nouveau mois, les mois précédents restent consultables.
-- Catégories personnalisables (nom, emoji, couleur), supprimables sans perdre l'historique.
-- Graphique en anneau : toucher une part affiche son historique.
-- Opérations à venir, ponctuelles ou répétées (semaine, mois, année).
-- Mode clair et sombre selon le réglage du téléphone.
-- Page de réglages (⚙️) : langue (anglais ou français) et devise (euro, dollar, livre, etc.). Changer de devise ne convertit pas les montants.
-- Verrouillage facultatif de l'application (voir ci-dessous).
+- Income and expenses, with an optional description.
+- Monthly balance: the counter starts from zero each new month, and past months remain available.
+- Custom categories (name, emoji, color), which can be deleted without losing history.
+- Donut chart: tap a slice to see its history.
+- Upcoming transactions, one-off or repeating (weekly, monthly, yearly).
+- Light and dark mode, following the phone's setting.
+- Settings page (⚙️): language (English or French) and currency (euro, dollar, pound, etc.). Changing the currency does not convert amounts.
+- Optional app lock (see below).
 
-Android 12 (API 31) ou plus récent.
+Requires Android 12 (API 31) or later.
 
-## Verrouillage
+## App lock
 
-Dans les réglages, activez **Verrouiller l'application** et choisissez un code à 4 chiffres sur le clavier de l'application. Il est demandé à chaque retour dans l'application.
+In Settings, turn on **Lock the app** and choose a 4-digit code on the in-app keypad. The code is asked every time you return to the app.
 
-- Les chiffres du clavier changent de place à chaque saisie, pour que la position des doigts ne révèle pas le code.
-- Empreinte digitale en option, vérifiée par Android : toute empreinte enregistrée sur le téléphone ouvre l'application.
-- Après 5 codes faux, l'attente commence à 30 secondes et double à chaque nouvel échec (1 heure au maximum).
-- Tant que le verrou est actif, les captures d'écran de l'application sont bloquées.
-- **Code oublié :** il faut effacer les données de l'application dans les réglages Android, ce qui supprime tout l'historique.
+- The digits change places on the keypad for each code entry, so finger positions do not reveal the code.
+- Optional fingerprint unlock, checked by Android: any fingerprint enrolled on the phone opens the app.
+- After 5 wrong codes, you have to wait 30 seconds, and the delay doubles with each further failure (1 hour at most).
+- While the lock is on, screenshots of the app are blocked.
+- **Forgotten code:** you have to clear the app's data in Android settings, which deletes your whole history.
 
-Le verrou protège l'écran de l'application ; il ne chiffre pas les données enregistrées.
+The lock protects the app's screen; it does not encrypt the stored data.
 
-## Compiler l'APK sur un PC
+## Building the APK on a computer
 
-### 1. Prérequis
+### 1. Requirements
 
-- [Android Studio](https://developer.android.com/studio) (il fournit Java et le SDK Android).
-- Dans **SDK Manager** : **Android SDK Platform 37**.
-- Une connexion internet pour le premier build (Gradle télécharge ses dépendances, et un JDK 25 s'il n'en trouve pas).
+- [Android Studio](https://developer.android.com/studio) (it provides Java and the Android SDK).
+- In **SDK Manager**: **Android SDK Platform 37**.
+- An internet connection for the first build (Gradle downloads its dependencies, and a JDK 25 if it does not find one).
 
-### 2. Compiler
+### 2. Build
 
-Ouvrez un terminal à la racine du projet.
+Open a terminal at the root of the project.
 
 **Windows (PowerShell)**
 
@@ -69,7 +69,7 @@ export ANDROID_HOME="$HOME/Library/Android/sdk"
 ./gradlew assembleDebug
 ```
 
-**Linux** (adaptez `JAVA_HOME` à votre dossier d'installation d'Android Studio)
+**Linux** (adjust `JAVA_HOME` to your Android Studio installation folder)
 
 ```bash
 export JAVA_HOME="$HOME/android-studio/jbr"
@@ -77,29 +77,29 @@ export ANDROID_HOME="$HOME/Android/Sdk"
 ./gradlew assembleDebug
 ```
 
-L'APK est créé ici :
+The APK is created here:
 
 ```
 app/build/outputs/apk/debug/app-debug.apk
 ```
 
-### 3. Installer sur un téléphone
+### 3. Install on a phone
 
-Activez le **débogage USB** sur le téléphone, branchez-le, puis lancez :
+Turn on **USB debugging** on the phone, plug it in, then run:
 
 ```bash
 "$ANDROID_HOME/platform-tools/adb" install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Sous Windows (PowerShell) :
+On Windows (PowerShell):
 
 ```powershell
 & "$env:ANDROID_HOME\platform-tools\adb.exe" install -r app\build\outputs\apk\debug\app-debug.apk
 ```
 
-Vous pouvez aussi copier l'APK sur le téléphone et l'ouvrir, en autorisant l'installation depuis cette source.
+You can also copy the APK to the phone and open it, allowing installation from that source.
 
-> **Attention :** cet APK est une version de débogage, signée avec une clé propre à chaque PC. Pour installer un APK compilé sur un autre PC, Android oblige à désinstaller l'application d'abord, ce qui **efface les données**.
+> **Warning:** this APK is a debug build, signed with a key specific to each computer. To install an APK built on another computer, Android requires you to uninstall the app first, which **erases its data**.
 
 ## Tests
 
@@ -107,4 +107,4 @@ Vous pouvez aussi copier l'APK sur le téléphone et l'ouvrir, en autorisant l'i
 ./gradlew testDebugUnitTest
 ```
 
-Sous Windows : `.\gradlew.bat testDebugUnitTest`.
+On Windows: `.\gradlew.bat testDebugUnitTest`.
