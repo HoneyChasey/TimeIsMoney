@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="16dp"
+    android:paddingTop="8dp">
+
+    <LinearLayout
+        android:id="@+id/month_panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/previous_month"
+                style="?attr/borderlessButtonStyle"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:contentDescription="@string/previous_month"
+                android:text="‹"
+                android:textSize="28sp" />
+
+            <TextView
+                android:id="@+id/month"
+                style="@style/Title"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:gravity="center" />
+
+            <Button
+                android:id="@+id/next_month"
+                style="?attr/borderlessButtonStyle"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:contentDescription="@string/next_month"
+                android:text="›"
+                android:textSize="28sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/Card"
+            android:gravity="center_horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/balance" />
+
+            <TextView
+                android:id="@+id/balance"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="?android:attr/textColorPrimary"
+                android:textSize="40sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/totals"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/add_income"
+                style="@style/Button.Tinted"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:text="@string/short_income" />
+
+            <Button
+                android:id="@+id/add_expense"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:text="@string/short_expense" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Card">
+
+            <TextView
+                style="@style/Title"
+                android:text="@string/chart_title" />
+
+            <TextView
+                android:id="@+id/no_expense"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/no_expense" />
+
+            <com.example.timeismoney.PieChartView
+                android:id="@+id/pie"
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:layout_marginVertical="16dp"
+                android:contentDescription="@string/chart_title" />
+
+            <LinearLayout
+                android:id="@+id/legend"
+                android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/history_title"
+            style="@style/Title"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="4dp"
+            android:text="@string/history" />
+
+        <Button
+            android:id="@+id/show_all"
+            style="?attr/borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/show_all" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/upcoming_panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <Button
+            android:id="@+id/plan_expense"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/plan_expense" />
+
+        <Button
+            android:id="@+id/plan_income"
+            style="@style/Button.Tinted"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/plan_income" />
+
+        <TextView
+            style="@style/Title"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="4dp"
+            android:text="@string/upcoming_title" />
+
+        <TextView
+            android:id="@+id/no_upcoming"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/no_upcoming" />
+    </LinearLayout>
+</LinearLayout>

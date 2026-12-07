@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#000000</color>
+    <color name="card">#1C1C1E</color>
+    <color name="label">#FFFFFF</color>
+    <color name="secondary">#98989F</color>
+    <color name="accent">#0A84FF</color>
+    <color name="income">#30D158</color>
+    <color name="field">#2C2C2E</color>
+    <color name="track">#1C1C1E</color>
+    <color name="thumb">#48484A</color>
+    <color name="danger">#FF453A</color>
+    <bool name="light_bars">false</bool>
+</resources>
