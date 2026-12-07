@@ -1,6 +1,6 @@
 # Time is Money
 
-Application Android de suivi de budget, en français, au style simple et épuré. Les données restent dans l'application, sur l'appareil.
+Application Android de suivi de budget, au style simple et épuré. En anglais par défaut, disponible en français. Elle n'envoie rien elle-même sur internet (la sauvegarde automatique d'Android peut copier ses données sur votre compte Google).
 
 ## Captures d'écran
 
@@ -12,6 +12,10 @@ Application Android de suivi de budget, en français, au style simple et épuré
 |---|---|---|
 | <img src=".forgejo/screenshots/a-venir.png" width="250" alt="Prochaines échéances"> | <img src=".forgejo/screenshots/nouvelle-categorie.png" width="250" alt="Choix du nom, de l'emoji et de la couleur"> | <img src=".forgejo/screenshots/sombre.png" width="250" alt="Écran d'accueil en mode sombre"> |
 
+| Réglages | Code à 4 chiffres |
+|---|---|
+| <img src=".forgejo/screenshots/reglages.png" width="250" alt="Langue, devise et sécurité"> | <img src=".forgejo/screenshots/code.png" width="250" alt="Clavier de l'application et cercles de saisie"> |
+
 ## Fonctionnalités
 
 - Revenus et dépenses, avec une description facultative.
@@ -20,8 +24,22 @@ Application Android de suivi de budget, en français, au style simple et épuré
 - Graphique en anneau : toucher une part affiche son historique.
 - Opérations à venir, ponctuelles ou répétées (semaine, mois, année).
 - Mode clair et sombre selon le réglage du téléphone.
+- Page de réglages (⚙️) : langue (anglais ou français) et devise (euro, dollar, livre, etc.). Changer de devise ne convertit pas les montants.
+- Verrouillage facultatif de l'application (voir ci-dessous).
 
 Android 12 (API 31) ou plus récent.
+
+## Verrouillage
+
+Dans les réglages, activez **Verrouiller l'application** et choisissez un code à 4 chiffres sur le clavier de l'application. Il est demandé à chaque retour dans l'application.
+
+- Les chiffres du clavier changent de place à chaque saisie, pour que la position des doigts ne révèle pas le code.
+- Empreinte digitale en option, vérifiée par Android : toute empreinte enregistrée sur le téléphone ouvre l'application.
+- Après 5 codes faux, l'attente commence à 30 secondes et double à chaque nouvel échec (1 heure au maximum).
+- Tant que le verrou est actif, les captures d'écran de l'application sont bloquées.
+- **Code oublié :** il faut effacer les données de l'application dans les réglages Android, ce qui supprime tout l'historique.
+
+Le verrou protège l'écran de l'application ; il ne chiffre pas les données enregistrées.
 
 ## Compiler l'APK sur un PC
 

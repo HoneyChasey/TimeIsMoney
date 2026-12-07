@@ -1,6 +1,7 @@
 package com.example.timeismoney
 
 import android.app.DatePickerDialog
+import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
@@ -12,7 +13,7 @@ import android.widget.GridLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.graphics.ColorUtils
 import com.example.timeismoney.databinding.ActivityMainBinding
 import com.example.timeismoney.databinding.DialogCategoryBinding
@@ -26,7 +27,9 @@ import java.time.LocalDate
 import java.time.YearMonth
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 import java.time.temporal.ChronoUnit
+import java.util.Currency
 import java.util.Locale
 
 private class Row(
@@ -36,15 +39,18 @@ private class Row(
     val delete: () -> Unit,
 )
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : BaseActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private lateinit var header: HeaderBinding
     private lateinit var adapter: ArrayAdapter<Row>
-    private val store by lazy { Store(getSharedPreferences("budget", MODE_PRIVATE)) }
-    private val money = NumberFormat.getCurrencyInstance(Locale.FRANCE)
-    private val dayFormat = DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.FRANCE)
-    private val monthFormat = DateTimeFormatter.ofPattern("MMMM yyyy", Locale.FRANCE)
+    private val prefs by lazy { getSharedPreferences("budget", MODE_PRIVATE) }
+    private val store by lazy { Store(prefs) }
+    private val locale: Locale get() = resources.configuration.locales[0]
+    // En euros tant que rien n'est choisi : les montants déjà saisis l'étaient en euros.
+    private val currency: Currency get() = Currency.getInstance(prefs.getString("currency", "EUR"))
+    private val dayFormat get() = DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(locale)
+    private val monthFormat get() = DateTimeFormatter.ofPattern("MMMM yyyy", locale)
     private val zone get() = ZoneId.systemDefault()
 
     // Décalage par rapport au mois en cours : 0 suit tout seul le changement de mois.
@@ -54,6 +60,8 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Anglais par défaut, quelle que soit la langue du téléphone.
+        if (AppCompatDelegate.getApplicationLocales().isEmpty) setLanguage("en")
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         monthOffset = savedInstanceState?.getLong("month") ?: 0L
@@ -67,6 +75,7 @@ class MainActivity : AppCompatActivity() {
         header.nextMonth.setOnClickListener { monthOffset++; refresh() }
         header.pie.onSelect = ::selectCategory
         header.showAll.setOnClickListener { selectCategory(null) }
+        binding.settings.setOnClickListener { startActivity(Intent(this, SettingsActivity::class.java)) }
         binding.list.addHeaderView(header.root, null, false)
 
         adapter = object : ArrayAdapter<Row>(this, 0) {
@@ -75,7 +84,7 @@ class MainActivity : AppCompatActivity() {
                     ?: ItemRowBinding.inflate(layoutInflater, parent, false)
                 val item = getItem(position)!!
                 val amount = "${if (item.category.income) "+" else "-"}${format(item.cents)}"
-                val summary = "${item.category.label} : $amount"
+                val summary = getString(R.string.summary_line, item.category.label, amount)
                 row.icon.text = item.category.emoji
                 row.icon.background = circle(ColorUtils.setAlphaComponent(item.category.color, 50))
                 row.title.text = item.category.name
@@ -126,8 +135,19 @@ class MainActivity : AppCompatActivity() {
     private fun details(date: LocalDate, note: String, extra: String = "") =
         date.format(dayFormat) + extra + if (note.isEmpty()) "" else "\n$note"
 
-    private fun format(cents: Long) = money.format(BigDecimal.valueOf(cents, 2))
+    private fun format(cents: Long): String {
+        val money = NumberFormat.getCurrencyInstance(locale)
+        money.currency = currency
+        // Toujours deux décimales, y compris en yens : on affiche ce qui a été saisi.
+        money.minimumFractionDigits = 2
+        money.maximumFractionDigits = 2
+        return money.format(BigDecimal.valueOf(cents, 2))
+    }
 
+    private fun shown(category: Category) =
+        translated(category, resources.getStringArray(R.array.default_category_names))
+
+    // Le résultat porte le nom enregistré ; passer par shown() avant de l'afficher.
     private fun find(name: String, income: Boolean) =
         store.categories.lastOrNull { it.income == income && it.name == name }
             ?: Category(name, "❔", Color.GRAY, income)
@@ -151,7 +171,7 @@ class MainActivity : AppCompatActivity() {
         fun choices() = store.categories.filter { it.income == income && !it.deleted }
         fun showChoices() {
             form.category.adapter =
-                ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, choices().map { it.label })
+                ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, choices().map { shown(it).label })
         }
         showChoices()
         form.newCategory.setOnClickListener {
@@ -165,7 +185,7 @@ class MainActivity : AppCompatActivity() {
             if (choices().size == 1) {
                 Toast.makeText(this, R.string.last_category, Toast.LENGTH_LONG).show()
             } else {
-                confirm(R.string.delete_category_title, getString(R.string.delete_category_message, category.label)) {
+                confirm(R.string.delete_category_title, getString(R.string.delete_category_message, shown(category).label)) {
                     store.categories[store.categories.indexOf(category)] = category.copy(deleted = true)
                     store.save()
                     showChoices()
@@ -188,6 +208,8 @@ class MainActivity : AppCompatActivity() {
             picker.datePicker.minDate = today.minusYears(1).atStartOfDay(zone).toInstant().toEpochMilli()
             picker.show()
         }
+
+        form.amount.hint = getString(R.string.amount, currency.getSymbol(locale))
 
         val dialog = AlertDialog.Builder(this)
             .setTitle(
@@ -264,7 +286,8 @@ class MainActivity : AppCompatActivity() {
             val emoji = form.emoji.text.toString().trim()
             when {
                 name.isEmpty() -> form.name.error = getString(R.string.required)
-                nameTaken(store.categories, name, income) -> form.name.error = getString(R.string.name_taken)
+                nameTaken(store.categories, name, income) ||
+                    nameTaken(store.categories.map(::shown), name, income) -> form.name.error = getString(R.string.name_taken)
                 emoji.isEmpty() -> form.emoji.error = getString(R.string.required)
                 else -> {
                     // Recréer une catégorie supprimée remplace l'ancienne.
@@ -291,7 +314,7 @@ class MainActivity : AppCompatActivity() {
         val repeats = resources.getStringArray(R.array.repeat_choices)
         return store.plans.sortedBy { it.next }.map { plan ->
             Row(
-                find(plan.category, plan.income),
+                shown(find(plan.category, plan.income)),
                 plan.cents,
                 details(plan.next, plan.note, " · ${repeats[plan.repeat.ordinal]}"),
             ) {
@@ -317,10 +340,10 @@ class MainActivity : AppCompatActivity() {
         val total = byCategory.sumOf { it.second }
         header.noExpense.visibility = if (total == 0L) View.VISIBLE else View.GONE
         header.pie.visibility = if (total == 0L) View.GONE else View.VISIBLE
-        val slices = byCategory.map { (name, cents) -> Slice(find(name, income = false), cents) }
+        val slices = byCategory.map { (name, cents) -> Slice(name, shown(find(name, income = false)), cents) }
         // La sélection tombe si la catégorie n'a plus de dépense ce mois-ci.
-        val chosen = slices.firstOrNull { it.category.name == selectedCategory }
-        selectedCategory = chosen?.category?.name
+        val chosen = slices.firstOrNull { it.key == selectedCategory }
+        selectedCategory = chosen?.key
         header.pie.slices = slices
         header.pie.show(chosen)
         header.historyTitle.text =
@@ -329,10 +352,10 @@ class MainActivity : AppCompatActivity() {
         header.legend.removeAllViews()
         val dot = (16 * resources.displayMetrics.density).toInt()
         for ((name, cents) in byCategory.filter { chosen == null || it.first == selectedCategory }) {
-            val category = find(name, income = false)
+            val category = shown(find(name, income = false))
             val percent = ((cents * 100 + total / 2) / total).toInt()
             header.legend.addView(TextView(this).apply {
-                text = "${category.label} : ${format(cents)} ($percent %)"
+                text = getString(R.string.legend_line, category.label, format(cents), percent)
                 val bullet = circle(category.color).apply { setBounds(0, 0, dot, dot) }
                 setTextColor(getColor(R.color.label))
                 setCompoundDrawablesRelative(bullet, null, null, null)
@@ -346,7 +369,7 @@ class MainActivity : AppCompatActivity() {
 
         val shown = entries.filter { chosen == null || (!it.income && it.category == selectedCategory) }
         return shown.map { entry ->
-            Row(find(entry.category, entry.income), entry.cents, details(entry.date(zone), entry.note)) {
+            Row(shown(find(entry.category, entry.income)), entry.cents, details(entry.date(zone), entry.note)) {
                 store.entries.remove(entry)
                 store.save()
                 refresh()

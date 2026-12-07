@@ -85,6 +85,12 @@ val defaultCategories = listOf(
     category("Autres revenus", "💰", 0xB5A000, income = true),
 )
 
+/** Catégorie telle qu'affichée : `names` suit l'ordre de `defaultCategories`. Le nom enregistré ne change pas. */
+fun translated(category: Category, names: Array<String>): Category {
+    val index = defaultCategories.indexOf(category.copy(deleted = false))
+    return if (index < 0) category else category.copy(name = names[index])
+}
+
 /** Les lignes ne retiennent que le nom : il doit être unique parmi les revenus, ou parmi les dépenses. */
 fun nameTaken(categories: List<Category>, name: String, income: Boolean): Boolean =
     categories.any { !it.deleted && it.income == income && it.name.equals(name.trim(), ignoreCase = true) }

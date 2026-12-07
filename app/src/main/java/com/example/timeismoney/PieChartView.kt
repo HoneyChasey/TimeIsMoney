@@ -12,7 +12,7 @@ import kotlin.math.atan2
 import kotlin.math.hypot
 import kotlin.math.min
 
-data class Slice(val category: Category, val cents: Long)
+data class Slice(val key: String, val category: Category, val cents: Long)
 
 /** Camembert percé : toucher une part affiche son emoji et son nom au centre. */
 class PieChartView(context: Context, attrs: AttributeSet?) : View(context, attrs) {
@@ -35,7 +35,7 @@ class PieChartView(context: Context, attrs: AttributeSet?) : View(context, attrs
         }
 
     fun show(slice: Slice?) {
-        selected = slice?.category?.name
+        selected = slice?.key
         contentDescription = slice?.category?.label ?: context.getString(R.string.chart_title)
         invalidate()
     }
@@ -50,9 +50,9 @@ class PieChartView(context: Context, attrs: AttributeSet?) : View(context, attrs
         val thickness = radius * 0.4f
         var start = -90f
         var chosen: Category? = null
-        for ((category, cents) in slices) {
+        for ((key, category, cents) in slices) {
             val sweep = cents * 360f / total
-            val isChosen = category.name == selected
+            val isChosen = key == selected
             if (isChosen) chosen = category
             // La part choisie ressort, les autres sont un peu rentrées.
             val width = if (isChosen) thickness else thickness * 0.85f
@@ -85,7 +85,7 @@ class PieChartView(context: Context, attrs: AttributeSet?) : View(context, attrs
             val angle = (Math.toDegrees(atan2(dy, dx).toDouble()) + 450) % 360
             val index = sliceAt(slices.map { it.cents }, angle)
             val onRing = hypot(dx, dy) in radius * 0.6f..radius
-            onSelect(if (onRing && index != null) slices[index].category.name else null)
+            onSelect(if (onRing && index != null) slices[index].key else null)
             performClick()
         }
         return true
