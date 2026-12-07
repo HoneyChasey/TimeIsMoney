@@ -6,15 +6,15 @@ A simple, clean Android budget tracking app. English by default, also available 
 
 | Home | Category details | History |
 |---|---|---|
-| <img src=".forgejo/screenshots/accueil.png" width="250" alt="Monthly balance and spending chart"> | <img src=".forgejo/screenshots/categorie.png" width="250" alt="Housing category selected, with its history"> | <img src=".forgejo/screenshots/historique.png" width="250" alt="List of this month's transactions"> |
+| <img src=".github/screenshots/accueil.png" width="250" alt="Monthly balance and spending chart"> | <img src=".github/screenshots/categorie.png" width="250" alt="Housing category selected, with its history"> | <img src=".github/screenshots/historique.png" width="250" alt="List of this month's transactions"> |
 
 | Upcoming | New category | Dark mode |
 |---|---|---|
-| <img src=".forgejo/screenshots/a-venir.png" width="250" alt="Upcoming payments"> | <img src=".forgejo/screenshots/nouvelle-categorie.png" width="250" alt="Choosing a name, an emoji and a color"> | <img src=".forgejo/screenshots/sombre.png" width="250" alt="Home screen in dark mode"> |
+| <img src=".github/screenshots/a-venir.png" width="250" alt="Upcoming payments"> | <img src=".github/screenshots/nouvelle-categorie.png" width="250" alt="Choosing a name, an emoji and a color"> | <img src=".github/screenshots/sombre.png" width="250" alt="Home screen in dark mode"> |
 
 | Settings | 4-digit code |
 |---|---|
-| <img src=".forgejo/screenshots/reglages.png" width="250" alt="Language, currency and security"> | <img src=".forgejo/screenshots/code.png" width="250" alt="In-app keypad and entry circles"> |
+| <img src=".github/screenshots/reglages.png" width="250" alt="Language, currency and security"> | <img src=".github/screenshots/code.png" width="250" alt="In-app keypad and entry circles"> |
 
 ## Features
 
@@ -100,6 +100,48 @@ On Windows (PowerShell):
 You can also copy the APK to the phone and open it, allowing installation from that source.
 
 > **Warning:** this APK is a debug build, signed with a key specific to each computer. To install an APK built on another computer, Android requires you to uninstall the app first, which **erases its data**.
+
+## Automatic releases
+
+Pushing a tag such as `v1.0.0` runs [`.github/workflows/release.yml`](.github/workflows/release.yml): it runs the tests, builds a signed APK, uploads it as a workflow artifact and attaches it to a new GitHub release.
+
+### One-time setup
+
+1. Create the signing key, outside the project folder. Choose a strong password when asked.
+
+   ```bash
+   keytool -genkeypair -keystore ~/timeismoney-release.jks -alias timeismoney -keyalg RSA -keysize 4096 -validity 10000
+   ```
+
+   On macOS, if `keytool` is not found, use `"/Applications/Android Studio.app/Contents/jbr/Contents/Home/bin/keytool"`.
+
+2. Encode the key as text (macOS copies it to the clipboard):
+
+   ```bash
+   base64 < ~/timeismoney-release.jks | pbcopy
+   ```
+
+3. On GitHub, open **Settings > Secrets and variables > Actions** and add two repository secrets:
+   - `KEYSTORE_BASE64`: the text from step 2.
+   - `KEYSTORE_PASSWORD`: the password from step 1.
+
+4. Back up the `.jks` file and its password somewhere safe. Without them, you can no longer publish updates that install over the existing app. Never commit them.
+
+### Publishing a version
+
+Commit and push your changes, then:
+
+```bash
+git tag v1.0.0
+```
+
+```bash
+git push origin v1.0.0
+```
+
+The version name comes from the tag, and the version code from the workflow run number.
+
+> **Warning:** a release APK is not signed with the same key as a debug APK. To switch from one to the other, you must uninstall the app first, which **erases its data**.
 
 ## Tests
 

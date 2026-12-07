@@ -2,6 +2,9 @@ plugins {
     alias(libs.plugins.android.application)
 }
 
+// Clé de release fournie par la CI (ou le shell). Sans elle, l'APK release reste non signé.
+val keystoreFile = providers.environmentVariable("KEYSTORE_FILE").orNull
+
 android {
     namespace = "com.example.timeismoney"
     compileSdk {
@@ -12,17 +15,28 @@ android {
         applicationId = "com.example.timeismoney"
         minSdk = 31
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = providers.environmentVariable("VERSION_CODE").orNull?.toInt() ?: 1
+        versionName = providers.environmentVariable("VERSION_NAME").orNull ?: "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        if (keystoreFile != null) create("release") {
+            val password = providers.environmentVariable("KEYSTORE_PASSWORD").get()
+            storeFile = file(keystoreFile)
+            storePassword = password
+            keyAlias = "timeismoney"
+            keyPassword = password
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("release")
+            // L'optimisation R8 du modèle faisait planter l'APK au lancement (IllegalAccessError).
             optimization {
-                enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+                enable = false
             }
         }
     }
