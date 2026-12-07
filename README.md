@@ -1,6 +1,6 @@
 # Time is Money
 
-[![Release APK](https://github.com/HoneyChasey/TimeIsMoney/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/HoneyChasey/TimeIsMoney/actions/workflows/release.yml)
+[![Release APK](https://github.com/HoneyChasey/TimeIsMoney/actions/workflows/release.yml/badge.svg)](https://github.com/HoneyChasey/TimeIsMoney/actions/workflows/release.yml)
 
 A simple, clean Android budget tracking app. English by default, also available in French. The app itself sends nothing over the internet (Android's automatic backup may copy its data to your Google account).
 
