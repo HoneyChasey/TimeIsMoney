@@ -3,13 +3,17 @@ package com.example.timeismoney
 import android.app.DatePickerDialog
 import android.content.Intent
 import android.graphics.Color
+import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.text.SpannableString
+import android.text.style.ForegroundColorSpan
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.GridLayout
+import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
@@ -350,19 +354,35 @@ class MainActivity : BaseActivity() {
             chosen?.let { getString(R.string.history_of, it.category.label) } ?: getString(R.string.history)
         header.showAll.visibility = if (chosen == null) View.GONE else View.VISIBLE
         header.legend.removeAllViews()
-        val dot = (16 * resources.displayMetrics.density).toInt()
+        val dot = (12 * resources.displayMetrics.density).toInt()
         for ((name, cents) in byCategory.filter { chosen == null || it.first == selectedCategory }) {
             val category = shown(find(name, income = false))
             val percent = ((cents * 100 + total / 2) / total).toInt()
-            header.legend.addView(TextView(this).apply {
-                text = getString(R.string.legend_line, category.label, format(cents), percent)
-                val bullet = circle(category.color).apply { setBounds(0, 0, dot, dot) }
+            // Nom à gauche, montant à droite : les montants s'alignent en colonne.
+            val label = TextView(this).apply {
+                val share = NumberFormat.getPercentInstance(locale).format(percent / 100.0)
+                text = SpannableString("${category.label}  $share").apply {
+                    setSpan(ForegroundColorSpan(getColor(R.color.secondary)), length - share.length, length, 0)
+                }
+                textSize = 15f
                 setTextColor(getColor(R.color.label))
+                val bullet = circle(category.color).apply { setBounds(0, 0, dot, dot) }
                 setCompoundDrawablesRelative(bullet, null, null, null)
-                compoundDrawablePadding = dot / 2
-                setPadding(0, dot / 4, 0, dot / 4)
-                minHeight = dot * 3
+                compoundDrawablePadding = dot
+            }
+            val amount = TextView(this).apply {
+                text = format(cents)
+                textSize = 15f
+                typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+                setTextColor(getColor(R.color.label))
+                setPadding(dot, 0, 0, 0)
+            }
+            header.legend.addView(LinearLayout(this).apply {
                 gravity = Gravity.CENTER_VERTICAL
+                minimumHeight = dot * 4
+                setPadding(0, dot / 4, 0, dot / 4)
+                addView(label, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+                addView(amount)
                 setOnClickListener { selectCategory(name) }
             })
         }

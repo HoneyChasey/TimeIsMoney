@@ -61,7 +61,6 @@
     <string name="currency">Devise</string>
     <string name="currency_note">Changer de devise ne convertit pas vos montants.</string>
     <string name="summary_line">%1$s : %2$s</string>
-    <string name="legend_line">%1$s : %2$s (%3$d %%)</string>
     <string-array name="default_category_names">
         <item>Alimentation</item>
         <item>Logement</item>

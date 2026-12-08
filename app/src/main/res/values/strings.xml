@@ -42,7 +42,6 @@
     <string name="currency">Currency</string>
     <string name="currency_note">Changing the currency does not convert your amounts.</string>
     <string name="summary_line">%1$s: %2$s</string>
-    <string name="legend_line">%1$s: %2$s (%3$d%%)</string>
     <string-array name="repeat_choices">
         <item>Once</item>
         <item>Every week</item>

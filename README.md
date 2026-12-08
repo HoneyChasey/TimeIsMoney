@@ -26,7 +26,7 @@ A simple, clean Android budget tracking app. English by default, also available 
 - Donut chart: tap a slice to see its history.
 - Upcoming transactions, one-off or repeating (weekly, monthly, yearly).
 - Light and dark mode, following the phone's setting.
-- Settings page (⚙️): language (English or French) and currency (euro, dollar, pound, etc.). Changing the currency does not convert amounts.
+- Settings page (sliders icon): language (English or French) and currency (euro, dollar, pound, etc.). Changing the currency does not convert amounts.
 - Optional app lock (see below).
 
 Requires Android 12 (API 31) or later.

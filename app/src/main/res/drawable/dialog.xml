@@ -3,6 +3,6 @@
     android:inset="24dp">
     <shape>
         <solid android:color="@color/card" />
-        <corners android:radius="18dp" />
+        <corners android:radius="28dp" />
     </shape>
 </inset>

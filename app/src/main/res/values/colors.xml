@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="background">#F2F2F7</color>
-    <color name="card">#FFFFFF</color>
-    <color name="label">#000000</color>
-    <color name="secondary">#6C6C70</color>
-    <color name="accent">#0A6CDB</color>
+    <color name="background">#FFFFFF</color>
+    <color name="card">#F5F5F4</color>
+    <color name="label">#111113</color>
+    <color name="secondary">#6B6B70</color>
+    <color name="accent">#111113</color>
     <color name="income">#1E7F3C</color>
-    <color name="field">#EFEFF4</color>
-    <color name="track">#E3E3E8</color>
+    <color name="field">#EAEAE8</color>
+    <color name="track">#F5F5F4</color>
     <color name="thumb">#FFFFFF</color>
-    <color name="white">#FFFFFF</color>
+    <color name="on_accent">#FFFFFF</color>
     <color name="danger">#C9302C</color>
     <bool name="light_bars">true</bool>
 </resources>
