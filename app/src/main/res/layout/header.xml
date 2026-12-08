@@ -58,8 +58,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="?android:attr/textColorPrimary"
-                android:textSize="40sp"
-                android:textStyle="bold" />
+                android:textSize="48sp"
+                android:fontFamily="sans-serif-light"
+                android:layout_marginVertical="4dp" />
 
             <TextView
                 android:id="@+id/totals"

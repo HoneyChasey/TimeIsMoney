@@ -47,7 +47,7 @@ class PieChartView(context: Context, attrs: AttributeSet?) : View(context, attrs
         if (total == 0L) return
         val x = width / 2f
         val y = height / 2f
-        val thickness = radius * 0.4f
+        val thickness = radius * 0.2f
         var start = -90f
         var chosen: Category? = null
         for ((key, category, cents) in slices) {
